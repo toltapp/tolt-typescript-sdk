@@ -28,6 +28,7 @@ export namespace ErrorResponse {
         TransactionRefunded: "transaction_refunded",
         CommissionExists: "commission_exists",
         RateLimited: "rate_limited",
+        ShortLinkUnavailable: "short_link_unavailable",
         PayloadTooLarge: "payload_too_large",
         InternalError: "internal_error",
     } as const;

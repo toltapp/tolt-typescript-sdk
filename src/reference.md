@@ -2717,6 +2717,330 @@ await client.commissions.decline({
 </dl>
 </details>
 
+## Payouts
+<details><summary><code>client.payouts.<a href="/src/api/resources/payouts/client/Client.ts">bulkMarkPayoutsAsPaid</a>({ ...params }) -> ToltApi.BulkMarkPayoutsAsPaidResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Marks up to 100 payouts as paid and reports the outcome per id, with the same rules as marking one payout as paid. Successful changes commit together.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payouts.bulkMarkPayoutsAsPaid({
+    ids: ["pout_Hq4XcN8rTb2VmK7sWp3LdYf9", "pout_6TzR2kWq9NcB4vXm8JpLs3Dh"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.BulkMarkPayoutsAsPaidRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PayoutsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payouts.<a href="/src/api/resources/payouts/client/Client.ts">listPayouts</a>({ ...params }) -> ToltApi.ListPayoutsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists payouts with what each one owes its partner. Filter by program, partner, status, period, invoice or paid date, and page with cursors. Use status=pending to find the payouts left to pay.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payouts.listPayouts();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.ListPayoutsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PayoutsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payouts.<a href="/src/api/resources/payouts/client/Client.ts">getPayout</a>({ ...params }) -> ToltApi.GetPayoutResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a payout by ID, with its status, period, amount and the partner and program it belongs to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payouts.getPayout({
+    id: "pout_Hq4XcN8rTb2VmK7sWp3LdYf9"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.GetPayoutRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PayoutsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payouts.<a href="/src/api/resources/payouts/client/Client.ts">deletePayout</a>({ ...params }) -> ToltApi.DeletePayoutResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a pending payout that is not on an invoice. Its commissions are taken off it and stay approved, so a later payout can include them.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payouts.deletePayout({
+    id: "pout_Hq4XcN8rTb2VmK7sWp3LdYf9"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.DeletePayoutRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PayoutsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payouts.<a href="/src/api/resources/payouts/client/Client.ts">markPayoutAsPaid</a>({ ...params }) -> ToltApi.MarkPayoutAsPaidResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Records that you paid the partner yourself. The payout's approved commissions become paid and each one sends commission.updated, commissions in any other status are taken off the payout, and the partner gets the payout paid email when it is on for the program and the partner. Works on pending and failed payouts, and fails while the payout is on an unpaid invoice. A payout that is already paid is returned unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.payouts.markPayoutAsPaid({
+    id: "pout_Hq4XcN8rTb2VmK7sWp3LdYf9"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.MarkPayoutAsPaidRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PayoutsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Transactions
 <details><summary><code>client.transactions.<a href="/src/api/resources/transactions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;ToltApi.Transaction, ToltApi.ListTransactionsResponse&gt;</code></summary>
 <dl>
@@ -3477,7 +3801,7 @@ await client.links.get({
 <dl>
 <dd>
 
-Updates an ordinary link. Campaign-managed links must be changed through campaigns.
+Updates an ordinary link. Its short links move to the new value. Campaign-managed links must be changed through campaigns.
 </dd>
 </dl>
 </dd>
@@ -3544,7 +3868,7 @@ await client.links.update({
 <dl>
 <dd>
 
-Deletes an ordinary link. Campaign-managed links must be changed through campaigns.
+Deletes an ordinary link and its short links, which stop working. Campaign-managed links must be changed through campaigns.
 </dd>
 </dl>
 </dd>

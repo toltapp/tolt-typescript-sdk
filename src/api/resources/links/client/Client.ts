@@ -449,7 +449,7 @@ export class LinksClient {
     }
 
     /**
-     * Updates an ordinary link. Campaign-managed links must be changed through campaigns.
+     * Updates an ordinary link. Its short links move to the new value. Campaign-managed links must be changed through campaigns.
      *
      * @param {ToltApi.UpdateLinkRequest} request
      * @param {LinksClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -459,6 +459,7 @@ export class LinksClient {
      * @throws {@link ToltApi.NotFoundError}
      * @throws {@link ToltApi.ContentTooLargeError}
      * @throws {@link ToltApi.TooManyRequestsError}
+     * @throws {@link ToltApi.BadGatewayError}
      * @throws {@link errors.ToltApiError}
      * @throws {@link errors.ToltApiTimeoutError}
      *
@@ -537,6 +538,11 @@ export class LinksClient {
                         _response.error.body as ToltApi.ErrorResponse,
                         _response.rawResponse,
                     );
+                case 502:
+                    throw new ToltApi.BadGatewayError(
+                        _response.error.body as ToltApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.ToltApiError({
                         statusCode: _response.error.statusCode,
@@ -550,7 +556,7 @@ export class LinksClient {
     }
 
     /**
-     * Deletes an ordinary link. Campaign-managed links must be changed through campaigns.
+     * Deletes an ordinary link and its short links, which stop working. Campaign-managed links must be changed through campaigns.
      *
      * @param {ToltApi.DeleteLinkRequest} request
      * @param {LinksClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -560,6 +566,7 @@ export class LinksClient {
      * @throws {@link ToltApi.NotFoundError}
      * @throws {@link ToltApi.ContentTooLargeError}
      * @throws {@link ToltApi.TooManyRequestsError}
+     * @throws {@link ToltApi.BadGatewayError}
      * @throws {@link errors.ToltApiError}
      * @throws {@link errors.ToltApiTimeoutError}
      *
@@ -630,6 +637,11 @@ export class LinksClient {
                     );
                 case 429:
                     throw new ToltApi.TooManyRequestsError(
+                        _response.error.body as ToltApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new ToltApi.BadGatewayError(
                         _response.error.body as ToltApi.ErrorResponse,
                         _response.rawResponse,
                     );
