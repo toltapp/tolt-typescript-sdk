@@ -9,6 +9,7 @@ import { GroupsClient } from "./api/resources/groups/client/Client.js";
 import { LinksClient } from "./api/resources/links/client/Client.js";
 import { PartnersClient } from "./api/resources/partners/client/Client.js";
 import { PartnerTagsClient } from "./api/resources/partnerTags/client/Client.js";
+import { PayoutsClient } from "./api/resources/payouts/client/Client.js";
 import { ProgramsClient } from "./api/resources/programs/client/Client.js";
 import { PromotionCodesClient } from "./api/resources/promotionCodes/client/Client.js";
 import { ReportsClient } from "./api/resources/reports/client/Client.js";
@@ -34,6 +35,7 @@ export class ToltApiClient {
     protected _programs: ProgramsClient | undefined;
     protected _customers: CustomersClient | undefined;
     protected _commissions: CommissionsClient | undefined;
+    protected _payouts: PayoutsClient | undefined;
     protected _transactions: TransactionsClient | undefined;
     protected _links: LinksClient | undefined;
     protected _promotionCodes: PromotionCodesClient | undefined;
@@ -77,6 +79,10 @@ export class ToltApiClient {
 
     public get commissions(): CommissionsClient {
         return (this._commissions ??= new CommissionsClient(this._options));
+    }
+
+    public get payouts(): PayoutsClient {
+        return (this._payouts ??= new PayoutsClient(this._options));
     }
 
     public get transactions(): TransactionsClient {
