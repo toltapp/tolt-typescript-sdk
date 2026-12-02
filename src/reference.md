@@ -139,6 +139,76 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.groups.<a href="/src/api/resources/groups/client/Client.ts">createGroup</a>({ ...params }) -> ToltApi.CreateGroupResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a partner group in a program. Its public_key, the ?group= key of its sign-up link, comes from the name. The subscription plan caps how many groups a program can have.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.groups.createGroup({
+    program_id: "prg_T6z8aRW3XCmvFWP972RKxpAd",
+    name: "Influencers",
+    description: "Creators with their own audience",
+    website_url: "https://example.com/creators",
+    is_private: true,
+    minimum_payout: 10000
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.CreateGroupRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.groups.<a href="/src/api/resources/groups/client/Client.ts">get</a>({ ...params }) -> ToltApi.GetGroupResponse</code></summary>
 <dl>
 <dd>
@@ -185,6 +255,73 @@ await client.groups.get({
 <dd>
 
 **request:** `ToltApi.GetGroupRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.groups.<a href="/src/api/resources/groups/client/Client.ts">updateGroup</a>({ ...params }) -> ToltApi.UpdateGroupResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a partner group. Only the fields you send change. A new name also changes public_key, and a new website moves the short links of the group's partners from the old website to the new one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.groups.updateGroup({
+    id: "grp_zUQ8Pt281MsbNDApmDPN3Y2a",
+    description: "Standard affiliate commission rates",
+    minimum_payout: 5000
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ToltApi.UpdateGroupRequest` 
     
 </dd>
 </dl>
