@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/toltapp/tolt-typescript-sdk/compare/v1.6.0...v1.7.0) (2026-12-12)
+
+### Features
+
+* regenerate SDK from the latest OpenAPI spec ([2a4a5b9](https://github.com/toltapp/tolt-typescript-sdk/commit/2a4a5b9e27c29899e2f3daeff556b3c2c48a1ab8))
+
 ## [1.6.0](https://github.com/toltapp/tolt-typescript-sdk/compare/v1.5.0...v1.6.0) (2026-12-04)
 
 ### Features
