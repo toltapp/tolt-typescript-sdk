@@ -16,6 +16,10 @@ export interface CreatePromotionCodeRequest {
     type?: CreatePromotionCodeRequest.Type;
     /** Size of the discount as a plain decimal: a percent from 0 to 100 for percentage codes ("20" is 20%), or an amount from 0 to 1,000,000 in major units of the program currency for fixed codes ("20" is 20.00). */
     value?: string;
+    /** How long a customer gets the discount: "one-time" for their first payment only, "repeating" for the number of months in duration_in_months, or "forever" for every payment. Recording it here does not change the code in your billing system. Defaults to "forever". */
+    duration?: CreatePromotionCodeRequest.Duration;
+    /** How many monthly payments get the discount. Required when duration is "repeating", and only allowed then. */
+    duration_in_months?: number;
     /** Id of the partner the code belongs to (part_...), as returned when listing partners. The code is created in that partner's program. */
     partner_id: string;
 }
@@ -27,4 +31,11 @@ export namespace CreatePromotionCodeRequest {
         Percentage: "percentage",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
+    /** How long a customer gets the discount: "one-time" for their first payment only, "repeating" for the number of months in duration_in_months, or "forever" for every payment. Recording it here does not change the code in your billing system. Defaults to "forever". */
+    export const Duration = {
+        OneTime: "one-time",
+        Repeating: "repeating",
+        Forever: "forever",
+    } as const;
+    export type Duration = (typeof Duration)[keyof typeof Duration];
 }
